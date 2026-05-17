@@ -46,6 +46,12 @@ class Tests(unittest.TestCase):
             for j in range(num_rows):
                 self.assertFalse(m1._Maze__cells[i][j].visited)
 
+    def test_maze_solve_returns_true(self):
+        num_cols = 12
+        num_rows = 10
+        m1 = Maze(0, 0, num_rows, num_cols, 10, 10)
+        self.assertTrue(m1.solve())
+
 
 if __name__ == "__main__":
     unittest.main()

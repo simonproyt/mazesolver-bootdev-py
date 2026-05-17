@@ -31,6 +31,56 @@ class Maze:
         self.__break_walls_r(0, 0)
         self.__reset_cells_visited()
 
+    def solve(self):
+        return self._solve_r(0, 0)
+
+    def _solve_r(self, i, j):
+        self.__animate()
+        self.__cells[i][j].visited = True
+
+        if i == self.__num_cols - 1 and j == self.__num_rows - 1:
+            return True
+
+        current_cell = self.__cells[i][j]
+
+        # left
+        if i > 0 and not current_cell.has_left_wall:
+            neighbor = self.__cells[i - 1][j]
+            if not neighbor.visited:
+                current_cell.draw_move(neighbor)
+                if self._solve_r(i - 1, j):
+                    return True
+                current_cell.draw_move(neighbor, undo=True)
+
+        # right
+        if i < self.__num_cols - 1 and not current_cell.has_right_wall:
+            neighbor = self.__cells[i + 1][j]
+            if not neighbor.visited:
+                current_cell.draw_move(neighbor)
+                if self._solve_r(i + 1, j):
+                    return True
+                current_cell.draw_move(neighbor, undo=True)
+
+        # up
+        if j > 0 and not current_cell.has_top_wall:
+            neighbor = self.__cells[i][j - 1]
+            if not neighbor.visited:
+                current_cell.draw_move(neighbor)
+                if self._solve_r(i, j - 1):
+                    return True
+                current_cell.draw_move(neighbor, undo=True)
+
+        # down
+        if j < self.__num_rows - 1 and not current_cell.has_bottom_wall:
+            neighbor = self.__cells[i][j + 1]
+            if not neighbor.visited:
+                current_cell.draw_move(neighbor)
+                if self._solve_r(i, j + 1):
+                    return True
+                current_cell.draw_move(neighbor, undo=True)
+
+        return False
+
     def __reset_cells_visited(self):
         for i in range(self.__num_cols):
             for j in range(self.__num_rows):

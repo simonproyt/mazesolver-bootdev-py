@@ -47,6 +47,8 @@ class Cell:
             self.__win.draw_line(line, "white")
 
     def draw_move(self, to_cell, undo=False):
+        if self.__win is None:
+            return
         half_length = abs(self.__x2 - self.__x1) // 2
         x_center = half_length + self.__x1
         y_center = half_length + self.__y1
